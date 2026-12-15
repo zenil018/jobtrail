@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Applications</h1>
+
+<section class="tiles">
+  <div class="tile"><span class="n">{{ total }}</span><span class="k">total</span></div>
+  {% for s in statuses %}
+  <div class="tile"><span class="n">{{ counts.get(s, 0) }}</span><span class="k">{{ s }}</span></div>
+  {% endfor %}
+</section>
+
+<section class="filters">
+  <a class="chip {% if not active_status %}on{% endif %}" href="/">all</a>
+  {% for s in statuses %}
+  <a class="chip {% if active_status == s %}on{% endif %}" href="/?status={{ s }}">{{ s }}</a>
+  {% endfor %}
+</section>
+
+{% if applications %}
+<table>
+  <thead>
+    <tr><th>Company</th><th>Role</th><th>Location</th><th>Applied</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td>{{ a.company }}</td>
+      <td>
+        {% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.role }}</a>
+        {% else %}{{ a.role }}{% endif %}
+      </td>
+      <td>{{ a.location or "-" }}</td>
+      <td>{{ a.applied_on }}</td>
+      <td><span class="status s-{{ a.status | replace(' ', '-') }}">{{ a.status }}</span></td>
+      <td class="row-actions">
+        <a href="/applications/{{ a.id }}/edit">edit</a>
+        <form method="post" action="/applications/{{ a.id }}/delete"
+              onsubmit="return confirm('Delete this application?')">
+          <button type="submit" class="link">delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Nothing here yet. <a href="/applications/new">Add your first application</a>.</p>
+{% endif %}
+{% endblock %}

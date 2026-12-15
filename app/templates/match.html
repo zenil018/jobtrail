@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Resume match</h1>
+<p class="lead">Paste a job posting and your resume. You get the share of the posting's
+meaningful words that your resume actually contains, and which ones are missing.</p>
+
+<form method="post" action="/match">
+  <label>Job posting
+    <textarea name="job_description" rows="10" required>{{ job_description or '' }}</textarea>
+  </label>
+  <label>Your resume text
+    <textarea name="resume_text" rows="10" required>{{ resume_text or '' }}</textarea>
+  </label>
+  <div class="actions"><button type="submit">Compare</button></div>
+</form>
+
+{% if result %}
+<section class="result">
+  <div class="score s{{ (result.score // 25) }}">{{ result.score }}%</div>
+  <p class="verdict">{{ result.verdict }}</p>
+
+  <h2>Missing from your resume ({{ result.missing | length }})</h2>
+  {% if result.missing %}
+    <p class="terms">{% for t in result.missing %}<span class="term miss">{{ t }}</span>{% endfor %}</p>
+  {% else %}<p class="empty">Nothing missing.</p>{% endif %}
+
+  <h2>Already covered ({{ result.matched | length }})</h2>
+  {% if result.matched %}
+    <p class="terms">{% for t in result.matched %}<span class="term hit">{{ t }}</span>{% endfor %}</p>
+  {% else %}<p class="empty">No overlap at all. Check you pasted the right text.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

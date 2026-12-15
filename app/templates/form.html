@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ "Edit application" if application else "Add application" }}</h1>
+
+<form method="post"
+      action="{% if application %}/applications/{{ application.id }}{% else %}/applications{% endif %}">
+  <label>Company <input name="company" required value="{{ application.company if application else '' }}"></label>
+  <label>Role <input name="role" required value="{{ application.role if application else '' }}"></label>
+  <label>Location <input name="location" value="{{ application.location or '' if application else '' }}"></label>
+  <label>Posting URL <input name="url" type="url" value="{{ application.url or '' if application else '' }}"></label>
+  <label>Date applied
+    <input name="applied_on" type="date"
+           value="{{ application.applied_on if application else today }}">
+  </label>
+  <label>Status
+    <select name="status">
+      {% for s in statuses %}
+      <option value="{{ s }}" {% if application and application.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Notes <textarea name="notes" rows="4">{{ application.notes or '' if application else '' }}</textarea></label>
+  <div class="actions">
+    <button type="submit">Save</button>
+    <a class="cancel" href="/">Cancel</a>
+  </div>
+</form>
+{% endblock %}

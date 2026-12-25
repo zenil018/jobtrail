@@ -1,0 +1,25 @@
+# Render Blueprint: one free Docker web service.
+#
+# In the Render dashboard: New -> Blueprint -> this repository. Render reads
+# this file and asks for DATABASE_URL, because of the sync: false below. Paste
+# the connection string from the Neon dashboard there.
+#
+# The database lives at Neon rather than Render on purpose: Render's free disk
+# is wiped on every restart and its free Postgres expires, while Neon's free
+# tier keeps the data.
+services:
+  - type: web
+    name: jobtrail
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      # Asked for once, in the dashboard, so the password never enters this repo.
+      - key: DATABASE_URL
+        sync: false
+      # Belt and braces: the cookie is HTTPS-only anyway once the request
+      # arrives over HTTPS, and Render always serves HTTPS.
+      - key: COOKIE_SECURE
+        value: "1"

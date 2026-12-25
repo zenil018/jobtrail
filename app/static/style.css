@@ -98,3 +98,18 @@ button[type="submit"] { background: var(--accent); color: #fff; border: none; pa
   tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
   td { border: none; padding: 4px 14px; }
 }
+
+.account { margin-left: auto; display: flex; align-items: baseline; gap: 12px; }
+.account .who { font-size: 13px; color: var(--muted); }
+.account form { background: none; border: none; padding: 0; margin: 0; max-width: none; }
+.account button.link { color: var(--muted); font-size: 13px; }
+.account button.link:hover { color: var(--accent); }
+
+.card { max-width: 420px; margin: 40px auto; }
+.card h1 { margin-bottom: 14px; }
+.card .lead { margin: 0 0 18px; font-size: 14px; }
+.card form { max-width: none; }
+.error {
+  background: #f7e9e7; color: #8c3a2c; border-radius: 6px;
+  padding: 9px 12px; font-size: 14px; margin: 0 0 16px;
+}

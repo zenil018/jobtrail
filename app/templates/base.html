@@ -9,11 +9,19 @@
 <body>
   <header>
     <a class="brand" href="/">JobTrail</a>
+    {% if user %}
     <nav>
       <a href="/">Applications</a>
       <a href="/applications/new">Add</a>
       <a href="/match">Resume match</a>
     </nav>
+    <div class="account">
+      <span class="who">{{ user.email }}</span>
+      <form method="post" action="/logout">
+        <button type="submit" class="link">sign out</button>
+      </form>
+    </div>
+    {% endif %}
   </header>
   <main>
     {% block content %}{% endblock %}
